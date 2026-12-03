@@ -14,14 +14,16 @@ We built a system that reads handwritten working, proposes a teacher-defined cod
 
 Each competition row contains a handwritten-work image, the question, and the answer key. The 1,500 labelled training workings include human transcriptions and a teacher-assigned root code. The taxonomy has 75 misconception codes plus `NONE` for work without a major misconception. Our saved submission contains 3,498 test rows. The final file has two columns, `trace_id` and `root_code`, with three space-separated codes in prediction order. The example above and the figures use invented student work. [Competition](https://www.kaggle.com/competitions/misconception-detection-in-k-12-student-math-workings) · [Saved submission](submissions/07_reasoning_stack_plus_retrieval__LB_0.726__BEST.csv)
 
-With one ground-truth code per row, MAP@3 is the average of the reciprocal rank cut off at three. A first-place match earns $1$, a second-place match $1/2$, and a third-place match $1/3$. A miss earns $0$. Moving a correct code from second to first earns an extra $0.5$ for that row, so the order of the shortlist matters. [Scoring implementation](src/common.py#L38)
+Each row has one ground-truth code. It earns credit based on where that code appears in the submitted ranking.
 
-$$
-\operatorname{MAP@3}=\frac{1}{N}\sum_{i=1}^{N}\begin{cases}
-1/r_i & r_i\leq 3\\
-0 & \text{otherwise}
-\end{cases}
-$$
+| Position of the correct code | Row score |
+| --- | ---: |
+| First | `1` |
+| Second | `1/2` |
+| Third | `1/3` |
+| Outside the top three | `0` |
+
+**MAP@3** = sum of row scores ÷ number of rows. Moving the correct code from second to first earns an extra `0.5` for that row. [Scoring implementation](src/common.py#L46)
 
 ## Reading the work and diagnosing it
 
