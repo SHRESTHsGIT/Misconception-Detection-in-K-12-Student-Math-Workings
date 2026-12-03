@@ -1,0 +1,12 @@
+# Reconstructed defaults. Pass --bf16 or --cpu to select the training mode.
+--model models/Qwen2.5-VL-3B-Instruct
+--tag q9ocr_rebuild
+--epochs 3
+--batch-size 1
+--predict-batch-size 1
+--accumulate 8
+--learning-rate 1e-4
+--lora-rank 16
+--max-pixels 589824
+--max-new-tokens 768
+--seed 42

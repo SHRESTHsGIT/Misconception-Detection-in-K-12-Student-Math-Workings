@@ -1,0 +1,9 @@
+# Reconstructed image-only classifier.
+--model models/siglip-base-patch16-384
+--tag vlcls_rebuild
+--epochs 3
+--batch-size 8
+--predict-batch-size 8
+--accumulate 1
+--learning-rate 2e-5
+--seed 42
